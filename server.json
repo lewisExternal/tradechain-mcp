@@ -3,7 +3,7 @@
   "name": "xyz.trade-chain/tradechain",
   "title": "TradeChain",
   "description": "Find UK tradespeople with payment-verified reviews and check companies on Companies House.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "websiteUrl": "https://www.trade-chain.xyz",
   "remotes": [
     {
@@ -14,5 +14,21 @@
   "repository": {
     "url": "https://github.com/lewisExternal/tradechain-mcp",
     "source": "github"
-  }
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/lewisExternal/tradechain-mcp/main/assets/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/lewisExternal/tradechain-mcp/main/assets/icon-400.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
+    }
+  ]
 }

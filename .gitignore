@@ -7,3 +7,4 @@ key.pem
 # Internal publishing checklist
 PUBLISHING.md
 listing-kit.md
+Makefile
