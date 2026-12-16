@@ -1,6 +1,6 @@
 {
   "name": "tradechain",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Find UK tradespeople with payment-verified reviews and check companies on Companies House.",
   "mcpServers": {
     "tradechain": {

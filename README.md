@@ -8,7 +8,7 @@ All tools are read-only, and the server needs no sign-in or API key.
 - **Transport:** Streamable HTTP
 - **Authentication:** none
 - **MCP protocol version:** 2025-03-26
-- **Server version:** 1.1.1
+- **Server version:** 1.1.2
 - **Website:** [trade-chain.xyz](https://www.trade-chain.xyz)
 
 ## Tools
