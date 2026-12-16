@@ -1,0 +1,8 @@
+# Registry signing key: never commit
+key.pem
+*.pem
+
+.DS_Store
+
+# Internal publishing checklist
+PUBLISHING.md
