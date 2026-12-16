@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "xyz.trade-chain/tradechain",
+  "title": "TradeChain",
+  "description": "Find UK tradespeople with payment-verified reviews and check companies on Companies House.",
+  "version": "1.1.1",
+  "websiteUrl": "https://www.trade-chain.xyz",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.trade-chain.xyz/api/mcp/public"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/lewisExternal/tradechain-mcp",
+    "source": "github"
+  }
+}
