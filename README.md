@@ -1,6 +1,6 @@
 # TradeChain MCP server
 
-TradeChain is a UK platform where tradesperson reviews can only come from customers who paid for the job. This public [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server lets AI assistants search TradeChain tradespeople, search the wider TradeChain directory and check UK companies on the Companies House register.
+TradeChain is a UK platform where tradesperson reviews can only come from customers who paid for the job. This public [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server lets AI assistants search the TradeChain directory and check UK companies on the Companies House register.
 
 All tools are read-only, and the server needs no sign-in or API key.
 
@@ -8,28 +8,23 @@ All tools are read-only, and the server needs no sign-in or API key.
 - **Transport:** Streamable HTTP
 - **Authentication:** none
 - **MCP protocol version:** 2025-03-26
-- **Server version:** 1.1.2
+- **Server version:** 1.2.0
 - **Website:** [trade-chain.xyz](https://www.trade-chain.xyz)
 
 ## Tools
 
 | Tool | What it does | Parameters |
 | --- | --- | --- |
-| `search_registered_tradespeople` | Searches tradespeople with a registered TradeChain account. Returns business name, trade categories, service location, average review score, review count, completed jobs and a ranking score. No contact details are returned. | `category` (exact match, for example `Plumbing`), `location` (UK town or city, partial match), `minRating`, `minTransactionCount`, `sortBy` (`volume`, the default, or `trust_score`), `page` (zero-based), `pageSize` (default 12, max 50) |
 | `search_directory_tradespeople` | Searches the TradeChain directory of UK tradespeople who have not registered an account. Returns the details shown on each public directory page, including contact details. Ratings come from other platforms, not TradeChain reviews. | `category` (slug such as `electrician` or label such as `Electricians`), `location`, `page`, `pageSize` |
 | `lookup_company` | Checks a UK company on the Companies House register and returns any matching TradeChain businesses. Returns company number, name, status, type, incorporation date and registered office address. No officer or director details are returned. | `company` (name or Companies House number), `address` (for example a town or postcode). Provide at least one, 2 to 100 characters each. |
-| `list_trade_categories` | Lists the valid category values: the fixed directory labels and the categories currently used by registered tradespeople. | None |
+| `list_trade_categories` | Lists the valid category values: the fixed directory labels. | None |
 
 Notes:
 
-- `search_registered_tradespeople` matches `category` exactly against the categories registered members use. If you are unsure of the spelling, call `list_trade_categories` first or search by `location` only.
-- Registered search results cover TradeChain members only. An empty result means no member matched, not that no tradesperson exists. Use `search_directory_tradespeople` to look further.
 - `lookup_company` queries the live Companies House register and is rate limited.
 
 ## Example prompts
 
-- "Find registered tradespeople in Manchester on TradeChain."
-- "Show me plumbers in Manchester on TradeChain."
 - "What trade categories can I search for on TradeChain?"
 - "Find electricians in London in the TradeChain directory."
 - "Look up TradeChain on Companies House and tell me whether any matching companies are active."
@@ -168,9 +163,8 @@ Or open the Inspector's web interface with `npx @modelcontextprotocol/inspector`
 
 ## Privacy and data
 
-- All four tools are read-only. The server cannot create, change or delete anything.
+- All tools are read-only. The server cannot create, change or delete anything.
 - The server needs no sign-in, so it does not receive your name, account details, prompts or conversation history. Like any web service, it receives the network address and technical details of each request.
-- `search_registered_tradespeople` returns TradeChain member profiles: business name, trades, service area, review scores and completed jobs.
 - `search_directory_tradespeople` returns listings for businesses that have not joined TradeChain. According to the [privacy policy](https://www.trade-chain.xyz/privacy-policy), these listings come from information that is already public: a third-party trade directory, the business's own website and the Companies House register. Their ratings come from other platforms, not TradeChain reviews. Listed businesses can ask for their details to be corrected or removed through the privacy policy.
 - `lookup_company` passes your query to the Companies House register and returns the result.
 
