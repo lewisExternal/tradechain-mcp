@@ -3,7 +3,7 @@
   "name": "xyz.trade-chain/tradechain",
   "title": "TradeChain",
   "description": "Find UK tradespeople with payment-verified reviews and check companies on Companies House.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "websiteUrl": "https://www.trade-chain.xyz",
   "remotes": [
     {

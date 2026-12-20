@@ -1,33 +1,80 @@
 # TradeChain MCP server
 
-TradeChain is a UK platform where tradesperson reviews can only come from customers who paid for the job. This public [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server lets AI assistants search the TradeChain directory and check UK companies on the Companies House register.
+TradeChain is a UK platform where tradesperson reviews can only come from customers who paid for the job. This public [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server lets AI assistants search for UK tradespeople on TradeChain and check UK companies on the Companies House register.
 
 All tools are read-only, and the server needs no sign-in or API key.
 
 - **Endpoint:** `https://www.trade-chain.xyz/api/mcp/public`
 - **Transport:** Streamable HTTP
 - **Authentication:** none
-- **MCP protocol version:** 2025-03-26
-- **Server version:** 1.2.0
+- **MCP protocol version:** 2025-11-25 (the server also accepts earlier versions, such as 2025-03-26)
+- **Server version:** 1.2.1
 - **Website:** [trade-chain.xyz](https://www.trade-chain.xyz)
 
 ## Tools
 
 | Tool | What it does | Parameters |
 | --- | --- | --- |
-| `search_directory_tradespeople` | Searches the TradeChain directory of UK tradespeople who have not registered an account. Returns the details shown on each public directory page, including contact details. Ratings come from other platforms, not TradeChain reviews. | `category` (slug such as `electrician` or label such as `Electricians`), `location`, `page`, `pageSize` |
+| `search_directory_tradespeople` | Searches TradeChain for UK tradespeople by trade category and location. TradeChain members come first, then the rest of the directory. Each result has a rating, review count, contact route (enquiry page, phone, business emails) and the details shown on its public TradeChain page. Listings carry a trust score, with reasons, from TradeChain's proprietary scoring mechanism, which draws on publicly available information, TradeChain reviews and TradeChain proprietary data. | `category` (required; slug such as `electrician` or label such as `Electricians`), `location` (required), `page` (optional, zero-based) |
 | `lookup_company` | Checks a UK company on the Companies House register and returns any matching TradeChain businesses. Returns company number, name, status, type, incorporation date and registered office address. No officer or director details are returned. | `company` (name or Companies House number), `address` (for example a town or postcode). Provide at least one, 2 to 100 characters each. |
-| `list_trade_categories` | Lists the valid category values: the fixed directory labels. | None |
+| `list_trade_categories` | Lists the valid category values: the fixed directory labels, and the categories currently used by TradeChain members. | None |
 
 Notes:
 
-- `lookup_company` queries the live Companies House register and is rate limited.
+- `search_directory_tradespeople` has a fixed page size of 12 results per source, so a page can hold up to 24 results. Use `page` to get more.
+- `lookup_company` queries the live Companies House register and is rate limited (5 requests per minute across all callers).
+
+### `lookup_company` response
+
+```json
+{
+  "companies": [
+    {
+      "number": "07707211",
+      "name": "LOGICAL HEATING & PLUMBING SOLUTIONS LTD",
+      "status": "Active",
+      "incorporated": "2011-07-15",
+      "address": "4 Oak Grove Road, London, SE20 7RQ"
+    }
+  ],
+  "total": 1,
+  "tradechain_matches": [
+    {
+      "source": "directory",
+      "id": "7d8817a7-d0c4-466a-b260-5a38c7f2a116",
+      "name": "Logical Heating & Plumbing Solutions Ltd",
+      "location": "London",
+      "categories": ["Plumbers and Heating Engineers"],
+      "profile_url": "https://www.trade-chain.xyz/directory/7d8817a7-d0c4-466a-b260-5a38c7f2a116"
+    }
+  ]
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `companies[].number` | string | Companies House company number |
+| `companies[].name` | string | Registered company name |
+| `companies[].status` | string, optional | Register status, for example `Active` or `Dissolved` |
+| `companies[].type` | string, optional | Company type, for example `Ltd` |
+| `companies[].incorporated` | string, optional | Date of incorporation (`YYYY-MM-DD`) |
+| `companies[].address` | string, optional | Registered office address |
+| `total` | integer | Total matches on the register. This can exceed the length of `companies`. |
+| `note` | string, optional | Explains any limit that was applied |
+| `tradechain_matches[].source` | `registered` or `directory` | Which TradeChain dataset matched |
+| `tradechain_matches[].id` | string | TradeChain id |
+| `tradechain_matches[].name` | string | Business name on TradeChain |
+| `tradechain_matches[].location` | string, optional | Location on TradeChain |
+| `tradechain_matches[].categories` | string[] | Trade categories |
+| `tradechain_matches[].profile_url` | string | Public TradeChain page |
+
+If a call fails, the result has `isError: true` and a text message instead of this structure. `tradechain_matches` is an empty array when no TradeChain business matches, or if the match lookup fails.
 
 ## Example prompts
 
 - "What trade categories can I search for on TradeChain?"
-- "Find electricians in London in the TradeChain directory."
-- "Look up TradeChain on Companies House and tell me whether any matching companies are active."
+- "Find electricians in London on TradeChain."
+- "Look up Logical Heating & Plumbing Solutions Ltd on Companies House and tell me whether it is active."
 - "Is this builder's company still active on Companies House?"
 
 ## Connect
@@ -145,7 +192,7 @@ Add this to `~/.gemini/settings.json` (or `.gemini/settings.json` in your projec
 }
 ```
 
-You can also install this repository as a Gemini CLI extension, which uses the [`gemini-extension.json`](gemini-extension.json) manifest in the root:
+You can also install the [`tradechain-mcp`](https://github.com/lewisExternal/tradechain-mcp) repository as a Gemini CLI extension, which uses the `gemini-extension.json` manifest in its root:
 
 ```bash
 gemini extensions install https://github.com/lewisExternal/tradechain-mcp
@@ -165,7 +212,7 @@ Or open the Inspector's web interface with `npx @modelcontextprotocol/inspector`
 
 - All tools are read-only. The server cannot create, change or delete anything.
 - The server needs no sign-in, so it does not receive your name, account details, prompts or conversation history. Like any web service, it receives the network address and technical details of each request.
-- `search_directory_tradespeople` returns listings for businesses that have not joined TradeChain. According to the [privacy policy](https://www.trade-chain.xyz/privacy-policy), these listings come from information that is already public: a third-party trade directory, the business's own website and the Companies House register. Their ratings come from other platforms, not TradeChain reviews. Listed businesses can ask for their details to be corrected or removed through the privacy policy.
+- `search_directory_tradespeople` returns TradeChain members and listed businesses. According to the [privacy policy](https://www.trade-chain.xyz/privacy-policy), listings come from information that is already public: a third-party trade directory, the business's own website and the Companies House register. Each listing carries a trust score from TradeChain's proprietary scoring mechanism, which draws on publicly available information, TradeChain reviews and TradeChain proprietary data. Listed businesses can ask for their details to be corrected or removed through the privacy policy.
 - `lookup_company` passes your query to the Companies House register and returns the result.
 
 For full details, read the [privacy policy](https://www.trade-chain.xyz/privacy-policy) and [terms of service](https://www.trade-chain.xyz/terms).
@@ -176,4 +223,6 @@ Support contact: [info@trade-chain.xyz](mailto:info@trade-chain.xyz)
 
 ## Licence
 
-Released under the [MIT Licence](LICENSE).
+Released under the MIT Licence.
+
+[![mcptry](https://mcptry.com/badge/xyz.trade-chain/tradechain)](https://mcptry.com/servers/xyz.trade-chain/tradechain)
