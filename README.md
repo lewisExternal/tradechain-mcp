@@ -177,3 +177,5 @@ Support contact: [info@trade-chain.xyz](mailto:info@trade-chain.xyz)
 ## Licence
 
 Released under the [MIT Licence](LICENSE).
+
+[![mcptry](https://mcptry.com/badge/xyz.trade-chain/tradechain)](https://mcptry.com/servers/xyz.trade-chain/tradechain)
