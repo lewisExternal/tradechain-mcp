@@ -2,6 +2,8 @@
 
 TradeChain is a UK platform where tradesperson reviews can only come from customers who paid for the job. This public [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server lets AI assistants search for UK tradespeople on TradeChain and check UK companies on the Companies House register.
 
+It works as a tradesperson due diligence tool and directory: find tradespeople by trade and location, then check a business's proprietary trust score, reviews and Companies House status before you hire.
+
 All tools are read-only, and the server needs no sign-in or API key.
 
 - **Endpoint:** `https://www.trade-chain.xyz/api/mcp/public`
