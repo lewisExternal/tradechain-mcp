@@ -212,8 +212,17 @@ Or open the Inspector's web interface with `npx @modelcontextprotocol/inspector`
 
 - All tools are read-only. The server cannot create, change or delete anything.
 - The server needs no sign-in, so it does not receive your name, account details, prompts or conversation history. Like any web service, it receives the network address and technical details of each request.
-- `search_directory_tradespeople` returns TradeChain members and listed businesses. According to the [privacy policy](https://www.trade-chain.xyz/privacy-policy), listings come from information that is already public: a third-party trade directory, the business's own website and the Companies House register. Each listing carries a trust score from TradeChain's proprietary scoring mechanism, which draws on publicly available information, TradeChain reviews and TradeChain proprietary data. Listed businesses can ask for their details to be corrected or removed through the privacy policy.
+- `search_directory_tradespeople` returns TradeChain members and listed businesses. Each listing carries a trust score from TradeChain's proprietary scoring mechanism, which draws on publicly available information, TradeChain reviews and TradeChain proprietary data.
 - `lookup_company` passes your query to the Companies House register and returns the result.
+
+### Business contact details: sources, legal basis and removal
+
+Listings can include business contact details, such as a business phone number, business email addresses, a website and social media links, and the owner's name as published on the listing.
+
+- **Where the data comes from:** information that is already public: the business's own website and the Companies House register. We did not collect it from the listed person. Members add their own details when they register.
+- **Legal basis:** legitimate interests under UK GDPR (Article 6(1)(f)): publishing it lets people find and compare local tradespeople, and lets businesses claim their listing and take verified reviews. A listed person can object at any time, and we will remove their details unless we have compelling grounds not to.
+- **How to be removed or corrected:** email [info@trade-chain.xyz](mailto:info@trade-chain.xyz) with the business name and the link to the listing. Every directory page also has a "Remove or correct my details" link that fills in the email for you. We respond within one month.
+- **Controller:** Sonia Systems Limited, trading as TradeChain (Companies House 11509744).
 
 For full details, read the [privacy policy](https://www.trade-chain.xyz/privacy-policy) and [terms of service](https://www.trade-chain.xyz/terms).
 
