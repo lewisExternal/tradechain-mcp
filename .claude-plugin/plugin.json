@@ -1,0 +1,13 @@
+{
+  "name": "tradechain",
+  "version": "1.2.1",
+  "description": "Search UK tradespeople and check companies on Companies House.",
+  "author": {
+    "name": "TradeChain",
+    "email": "info@trade-chain.xyz",
+    "url": "https://www.trade-chain.xyz"
+  },
+  "homepage": "https://www.trade-chain.xyz",
+  "repository": "https://github.com/lewisExternal/tradechain-mcp",
+  "license": "MIT"
+}
