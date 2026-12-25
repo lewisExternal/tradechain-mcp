@@ -221,7 +221,7 @@ Or open the Inspector's web interface with `npx @modelcontextprotocol/inspector`
 
 Listings can include business contact details, such as a business phone number, business email addresses, a website and social media links, and the owner's name as published on the listing.
 
-- **Where the data comes from:** information that is already public: the business's own website and the Companies House register. We did not collect it from the listed person. Members add their own details when they register.
+- **Where the data comes from:** information that is already public: an agentic search API from AWS (used to find listings), the business's own website and the Companies House register. We did not collect it from the listed person. Members add their own details when they register.
 - **Legal basis:** legitimate interests under UK GDPR (Article 6(1)(f)): publishing it lets people find and compare local tradespeople, and lets businesses claim their listing and take verified reviews. A listed person can object at any time, and we will remove their details unless we have compelling grounds not to.
 - **How to be removed or corrected:** email [info@trade-chain.xyz](mailto:info@trade-chain.xyz) with the business name and the link to the listing. Every directory page also has a "Remove or correct my details" link that fills in the email for you. We respond within one month.
 - **Controller:** Sonia Systems Limited, trading as TradeChain (Companies House 11509744).
